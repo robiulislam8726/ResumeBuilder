@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
-
+import React,{useState, useEffect} from "react";
+import ResumeForm from "./components/ResumeForm";
+import ResumePreview from "./components/ResumePreview";
+import "./styles.css"
 function App() {
+  const [resumeData, setResumeData] = useState(() => {
+    const saved = localStorage.getItem("resumeData");
+    return saved
+      ? JSON.parse(saved)
+      : { name: "", email: "", skills: "", education: "", experience: "", image: ""  };
+  });
+
+  useEffect(() => {
+    localStorage.setItem("resumeData", JSON.stringify(resumeData));
+  }, [resumeData]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <h1 className="title">🧾 Dynamic Resume Builder</h1>
+      <div className="resume-container">
+        <ResumeForm resumeData={resumeData} setResumeData={setResumeData} />
+        <ResumePreview resumeData={resumeData} />
+      </div>
     </div>
   );
 }
-
 export default App;
